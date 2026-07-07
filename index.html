@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ethan Tran — Electrical Engineering & Computer Science</title>
+<meta name="description" content="Ethan Tran — EECS at UC Berkeley. Building across embedded firmware, FPGA logic, and full-stack software." />
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f7f8fa;
+    --text: #16181d;
+    --text-soft: #545a63;
+    --border: #e6e8ec;
+    --accent: #2f5fe0;
+    --accent-soft: #eef2fe;
+    --radius: 12px;
+    --maxw: 820px;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  nav .brand { font-weight: 650; letter-spacing: -0.01em; font-size: 16px; }
+  nav .links { display: flex; gap: 22px; }
+  nav .links a { color: var(--text-soft); font-size: 15px; }
+  nav .links a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 620px) { nav .links { display: none; } }
+
+  /* Hero */
+  header.hero { padding: 76px 0 48px; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 18px;
+  }
+  h1 { font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 14px; }
+  .subtitle { font-size: 19px; color: var(--text-soft); margin: 0 0 8px; }
+  .tagline { font-size: 18px; color: var(--text); max-width: 620px; margin: 18px 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 550;
+    border: 1px solid var(--border); color: var(--text); background: var(--bg);
+    transition: all .15s ease;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.primary:hover { background: #244fc4; color: #fff; }
+  @media (max-width: 620px) { h1 { font-size: 34px; } }
+
+  /* Sections */
+  section { padding: 44px 0; border-top: 1px solid var(--border); }
+  h2 {
+    font-size: 14px; font-family: var(--mono); text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--text-soft); margin: 0 0 28px; font-weight: 600;
+  }
+  section p.lead { font-size: 18px; margin: 0 0 16px; }
+  section p { color: var(--text); }
+
+  /* Experience / timeline */
+  .item { margin-bottom: 30px; }
+  .item:last-child { margin-bottom: 0; }
+  .item .top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
+  .item .role { font-weight: 650; font-size: 17px; }
+  .item .org { color: var(--text-soft); }
+  .item .date { font-family: var(--mono); font-size: 13px; color: var(--text-soft); white-space: nowrap; }
+  .item ul { margin: 10px 0 0; padding-left: 18px; }
+  .item li { margin-bottom: 6px; color: var(--text); }
+  .item li::marker { color: var(--accent); }
+
+  /* Projects */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px; background: var(--bg); transition: all .15s ease;
+  }
+  .card:hover { border-color: #cfd4dc; box-shadow: 0 6px 24px rgba(20,24,29,0.06); transform: translateY(-2px); }
+  .card h3 { margin: 0 0 4px; font-size: 17px; letter-spacing: -0.01em; }
+  .card .meta { font-family: var(--mono); font-size: 12px; color: var(--text-soft); margin-bottom: 12px; }
+  .card p { margin: 0; font-size: 15px; color: var(--text-soft); }
+
+  /* Skills */
+  .skillgroup { margin-bottom: 20px; }
+  .skillgroup:last-child { margin-bottom: 0; }
+  .skillgroup .label { font-weight: 650; font-size: 15px; margin-bottom: 8px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 13px; padding: 5px 12px; border-radius: 999px;
+    background: var(--bg-soft); border: 1px solid var(--border); color: var(--text);
+  }
+
+  /* Education */
+  .edu { margin-bottom: 22px; }
+  .edu:last-child { margin-bottom: 0; }
+  .edu .top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
+  .edu .school { font-weight: 650; }
+  .edu .deg { color: var(--text-soft); }
+  .edu .date { font-family: var(--mono); font-size: 13px; color: var(--text-soft); }
+  .edu .detail { color: var(--text-soft); font-size: 15px; margin-top: 4px; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--border); padding: 40px 0 56px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  footer p { margin: 0; color: var(--text-soft); font-size: 14px; }
+  footer .flinks { display: flex; gap: 18px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">Ethan Tran</span>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Electrical Engineering &amp; Computer Science</div>
+    <h1>Ethan Tran</h1>
+    <p class="subtitle">B.S. EECS, UC Berkeley &nbsp;·&nbsp; Expected May 2027</p>
+    <p class="tagline">I build across the stack &mdash; from register-level embedded firmware and FPGA logic to full-stack software and algorithms. I like getting close to the hardware and shipping software that holds up under scrutiny.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:etran4507@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/EthanTran45" target="_blank" rel="noopener">GitHub &#8599;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p class="lead">I&rsquo;m a junior at UC Berkeley studying Electrical Engineering &amp; Computer Sciences (3.95 GPA), after transferring from De Anza College with a 4.0.</p>
+      <p>I&rsquo;m most at home where hardware meets software. This past summer I worked as a software engineering intern at Tibaray, writing SystemVerilog for a Xilinx FPGA and bare-metal C firmware for an STM32 microcontroller. On the software side, I&rsquo;ve built full-stack web apps, game engines, and algorithm-heavy systems in Java, and I&rsquo;ve taught programming to students as a coding instructor. I care about clean, well-tested work and understanding systems all the way down.</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+
+      <div class="item">
+        <div class="top">
+          <span><span class="role">Software Engineer Intern</span> &nbsp;&middot;&nbsp; <span class="org">Tibaray Inc.</span></span>
+          <span class="date">May &ndash; Aug 2026</span>
+        </div>
+        <ul>
+          <li>Built a 5-channel sub-nanosecond pulse generator in SystemVerilog on a Xilinx Artix-7 FPGA, reaching 1.25 ns resolution (22.32 ps fine steps) via per-channel MMCM dynamic phase shift, controlled over a UART command interface.</li>
+          <li>Root-caused a per-boot inter-channel skew using custom on-chip diagnostics (a 22 ps phase probe over UART), then built an auto-alignment FSM that collapsed the spread &mdash; verified with all five channels aligned on a Saleae logic analyzer.</li>
+          <li>Closed timing on the design (fixed a &minus;3.8 ns setup violation to +0.385 ns worst-case slack) and gated every build behind 7+ self-checking Icarus Verilog testbenches.</li>
+          <li>Wrote bare-metal C firmware for an STM32G474 (Cortex-M4F, register-level HRTIM/DMA/UART, no HAL); diagnosed a silent on-silicon DMA bug over SWD and migrated the build to a dual-mode CMake project.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="top">
+          <span><span class="role">Research Assistant</span> &nbsp;&middot;&nbsp; <span class="org">UC Berkeley</span></span>
+          <span class="date">Sep 2025 &ndash; May 2026</span>
+        </div>
+        <ul>
+          <li>Translated mathematical models into computational pipelines used for research validation and visualization.</li>
+          <li>Designed reproducible workflows with documentation and version control to keep experiments consistent.</li>
+          <li>Collaborated with 3+ researchers to iterate on algorithms and improve result accuracy and reliability.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="top">
+          <span><span class="role">Coding Instructor</span> &nbsp;&middot;&nbsp; <span class="org">Code for Fun, Sunnyvale, CA</span></span>
+          <span class="date">Aug 2024 &ndash; Aug 2025</span>
+        </div>
+        <ul>
+          <li>Taught Python, JavaScript, and HTML to ~15 students per week through project-based instruction.</li>
+          <li>Improved student project completion rate by 10% by refining curriculum structure and hands-on exercises.</li>
+          <li>Ran code reviews and debugging sessions, breaking complex CS concepts into accessible patterns.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="top">
+          <span><span class="role">Computer Service Assistant</span> &nbsp;&middot;&nbsp; <span class="org">CompTechS, De Anza College</span></span>
+          <span class="date">Jul 2023 &ndash; Dec 2024</span>
+        </div>
+        <ul>
+          <li>Diagnosed and resolved hardware and software issues for student laptops (10+ cases/month).</li>
+          <li>Provided clear, step-by-step technical support for productivity software and operating systems.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="grid">
+
+        <div class="card">
+          <h3>Treble-Boost Effects Box</h3>
+          <div class="meta">Analog &middot; Op-amp filter &amp; amplifier</div>
+          <p>A guitar treble-boost pedal built around an op-amp band-pass filter and gain stage. Derived the transfer function by hand, placed a ~312 Hz&ndash;14.5 kHz passband with ~21.6 dB gain, and validated across hand analysis, SPICE, and a breadboard prototype within ~1 dB of simulation.</p>
+        </div>
+
+        <div class="card">
+          <h3>Build Your Own World</h3>
+          <div class="meta">Java &middot; Procedural tile-world engine</div>
+          <p>A ~2,500-line seed-driven world generator that carves deterministic 2D worlds through a custom tile engine. Added BFS pathfinding for click-to-navigate, distance-gradient lighting, a coin-scoring HUD, and save/load persistence of the full world state.</p>
+        </div>
+
+        <div class="card">
+          <h3>NGordnet</h3>
+          <div class="meta">Java &middot; Full-stack word-relationship app</div>
+          <p>A full-stack browser over Google Books N-gram and WordNet data. Modeled WordNet as a directed graph across 82,000+ word senses, derived hyponym sets via BFS, and served interactive frequency plots from a Java HTTP backend to a web frontend.</p>
+        </div>
+
+        <div class="card">
+          <h3>Percolation</h3>
+          <div class="meta">Java &middot; Monte Carlo simulation</div>
+          <p>Modeled percolation on an N&times;N grid with weighted quick-union for near-constant-time connectivity, eliminating the classic backwash bug with a second union-find. Estimated the threshold over many trials, reporting mean, standard deviation, and a 95% confidence interval.</p>
+        </div>
+
+        <div class="card">
+          <h3>Deques</h3>
+          <div class="meta">Java &middot; Generic data structures</div>
+          <p>Two generic double-ended queues behind a shared interface &mdash; a sentinel-node linked list and a resizable circular array &mdash; with O(1) (amortized) operations, automatic resizing, and verification against randomized JUnit operation sequences.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+
+      <div class="skillgroup">
+        <div class="label">Languages</div>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">C / C++</span><span class="tag">Java</span>
+          <span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">Verilog / SystemVerilog</span>
+        </div>
+      </div>
+
+      <div class="skillgroup">
+        <div class="label">Embedded &amp; FPGA</div>
+        <div class="tags">
+          <span class="tag">Xilinx Vivado</span><span class="tag">SystemVerilog</span><span class="tag">Timing closure</span>
+          <span class="tag">OSERDES / MMCM</span><span class="tag">STM32 bare-metal C</span><span class="tag">HRTIM / DMA / UART</span>
+          <span class="tag">arm-none-eabi-gcc / CMake</span><span class="tag">SWD / ST-Link</span><span class="tag">Saleae logic analyzer</span>
+        </div>
+      </div>
+
+      <div class="skillgroup">
+        <div class="label">Analog &amp; Circuits</div>
+        <div class="tags">
+          <span class="tag">Op-amp &amp; filter design</span><span class="tag">Transfer functions / Bode</span>
+          <span class="tag">SPICE simulation</span><span class="tag">Oscilloscope &amp; network analyzer</span><span class="tag">Breadboard prototyping</span>
+        </div>
+      </div>
+
+      <div class="skillgroup">
+        <div class="label">Computer Science</div>
+        <div class="tags">
+          <span class="tag">Data Structures</span><span class="tag">Algorithms</span>
+          <span class="tag">Object-Oriented Programming</span><span class="tag">Unit testing</span>
+        </div>
+      </div>
+
+      <div class="skillgroup">
+        <div class="label">Tools &amp; Platforms</div>
+        <div class="tags">
+          <span class="tag">Git</span><span class="tag">Linux</span><span class="tag">VS Code</span>
+          <span class="tag">AI-assisted development</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+
+      <div class="edu">
+        <div class="top">
+          <span><span class="school">University of California, Berkeley</span> &nbsp;&middot;&nbsp; <span class="deg">B.S. Electrical Engineering &amp; Computer Sciences</span></span>
+          <span class="date">Expected May 2027</span>
+        </div>
+        <div class="detail">GPA 3.95 &nbsp;·&nbsp; Coursework: CS 61A, CS 61B, CS 70, EECS 16A, EECS 16B</div>
+      </div>
+
+      <div class="edu">
+        <div class="top">
+          <span><span class="school">De Anza College</span> &nbsp;&middot;&nbsp; <span class="deg">Computer Science</span></span>
+          <span class="date">2023 &ndash; 2025</span>
+        </div>
+        <div class="detail">GPA 4.0 &nbsp;·&nbsp; Coursework: CIS 22A&ndash;22C, Math 2A&ndash;2B &amp; 22, Physics 4A&ndash;4D</div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Ethan Tran</p>
+    <div class="flinks">
+      <a href="mailto:etran4507@gmail.com">etran4507@gmail.com</a>
+      <a href="https://github.com/EthanTran45" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
